@@ -10,10 +10,11 @@
     </author>
     <category citation-format="numeric"/>
     <category field="medicine"/>
-    <summary>American Diabetes Association journals style (Diabetes) — numeric citations in parentheses (1, 2–4); full author list; NLM abbreviations; DOI included.</summary>
+    <summary>American Diabetes Association journals style (Diabetes) — numeric citations in parentheses (1, 2–4); full author list; DOI only; colon between authors and title; NLM journal abbreviation.</summary>
     <updated>2025-10-29T00:00:00+00:00</updated>
   </info>
 
+  <!-- Citazioni in testo -->
   <citation collapse="citation-number">
     <sort>
       <key variable="citation-number"/>
@@ -23,47 +24,33 @@
     </layout>
   </citation>
 
+  <!-- Bibliografia -->
   <bibliography et-al-min="100" et-al-use-first="100" entry-spacing="0" line-spacing="1" hanging-indent="true">
     <layout>
       <text variable="citation-number" suffix=". "/>
       <group delimiter=" ">
-        <text macro="author"/>
+        <text macro="author" suffix=": "/>
         <text macro="title"/>
         <text macro="container-title" font-style="italic"/>
-        <text macro="volume"/>
-        <text macro="page"/>
-        <text macro="issued"/>
         <text variable="DOI" prefix=" " />
       </group>
     </layout>
   </bibliography>
 
+  <!-- Macro Autori -->
   <macro name="author">
     <names variable="author">
       <name initialize-with=" " delimiter=", " and="text"/>
-      <label form="short" prefix=" "/>
     </names>
   </macro>
 
+  <!-- Macro Titolo -->
   <macro name="title">
     <text variable="title" suffix=". "/>
   </macro>
 
+  <!-- Macro Rivista -->
   <macro name="container-title">
     <text variable="container-title" suffix=". "/>
-  </macro>
-
-  <macro name="volume">
-    <text variable="volume" suffix=": "/>
-  </macro>
-
-  <macro name="page">
-    <text variable="page" suffix=". "/>
-  </macro>
-
-  <macro name="issued">
-    <date variable="issued">
-      <date-part name="year" suffix=". "/>
-    </date>
   </macro>
 </style>
