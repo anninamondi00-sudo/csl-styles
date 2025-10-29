@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" demote-non-dropping-particle="sort-only">
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" default-locale="en-US">
   <info>
     <title>Diabetes (ADA)</title>
     <title-short>Diabetes</title-short>
     <id>http://www.zotero.org/styles/diabetes-ada</id>
-    <link href="http://www.zotero.org/styles/ama" rel="template"/>
-    <author>
-      <name>OpenAI Custom Style Generator</name>
-    </author>
+    <author><name>OpenAI Custom Style Generator</name></author>
     <category citation-format="numeric"/>
-    <category field="medicine"/>
-    <summary>American Diabetes Association journals style (Diabetes) — numeric citations in parentheses (1, 2–4); full author list; DOI only; colon between authors and title; NLM journal abbreviation.</summary>
+    <summary>American Diabetes Association journals style (Diabetes) — numeric in-text citations; full author list; supports articles, abstracts, books, chapters, government reports, proceedings, online, preprints; DOI and URL included.</summary>
     <updated>2025-10-29T00:00:00+00:00</updated>
   </info>
 
@@ -27,12 +23,89 @@
   <!-- Bibliografia -->
   <bibliography et-al-min="100" et-al-use-first="100" entry-spacing="0" line-spacing="1" hanging-indent="true">
     <layout>
-      <text variable="citation-number" suffix=". "/>
       <group delimiter=" ">
-        <text macro="author" suffix=": "/>
-        <text macro="title"/>
-        <text macro="container-title" font-style="italic"/>
-        <text variable="DOI" prefix=" " />
+        <choose>
+          <!-- Journal Articles -->
+          <if type="article-journal">
+            <text macro="author" suffix=". "/>
+            <text macro="title" suffix=". "/>
+            <text macro="container-title" font-style="italic"/>
+            <text variable="issued" prefix=" " suffix=";"/>
+            <text variable="volume"/>
+            <text variable="page" prefix=":"/>
+            <text variable="DOI" prefix=" DOI: "/>
+          </if>
+
+          <!-- Abstracts -->
+          <if type="article-abstract">
+            <text macro="author" suffix=". "/>
+            <text macro="title" suffix=" (Abstract). "/>
+            <text macro="container-title" font-style="italic"/>
+            <text variable="issued" prefix=" " suffix=";"/>
+            <text variable="volume"/>
+            <text variable="page" prefix=":"/>
+          </if>
+
+          <!-- Books -->
+          <if type="book">
+            <text macro="author" suffix=". "/>
+            <text macro="title" suffix=". "/>
+            <text variable="publisher-place"/>
+            <text variable="publisher" prefix=", "/>
+            <text variable="issued" prefix=", "/>
+          </if>
+
+          <!-- Chapters -->
+          <if type="chapter">
+            <text macro="author" suffix=". "/>
+            <text macro="title" suffix=". "/>
+            <text value="In "/>
+            <text macro="container-title" suffix=". "/>
+            <text macro="editor" prefix="" suffix=", Eds. "/>
+            <text variable="publisher-place"/>
+            <text variable="publisher" prefix=", "/>
+            <text variable="issued" prefix=", "/>
+            <text variable="page" prefix="p. "/>
+          </if>
+
+          <!-- Government publications -->
+          <if type="report">
+            <text macro="author" suffix=". "/>
+            <text macro="title" suffix=". "/>
+            <text variable="publisher-place"/>
+            <text variable="publisher" prefix=", "/>
+            <text variable="issued" prefix=", "/>
+            <text macro="page" prefix="p. "/>
+          </if>
+
+          <!-- Proceedings and symposia -->
+          <if type="conference-paper">
+            <text macro="author" suffix=". "/>
+            <text macro="title" suffix=". "/>
+            <text value="In "/>
+            <text macro="container-title" suffix=". "/>
+            <text variable="publisher-place"/>
+            <text variable="publisher" prefix=", "/>
+            <text variable="page" prefix="p. "/>
+          </if>
+
+          <!-- Online publications -->
+          <if type="webpage">
+            <text macro="author" suffix=". "/>
+            <text macro="title" suffix=". "/>
+            <text variable="URL" prefix="Available from: "/>
+            <text variable="accessed" prefix=" Accessed " suffix="."/>
+          </if>
+
+          <!-- Preprints -->
+          <if type="preprint">
+            <text macro="author" suffix=". "/>
+            <text macro="title" suffix=". "/>
+            <text macro="container-title" font-style="italic"/>
+            <text variable="issued" prefix=" " suffix=" [preprint]. "/>
+            <text variable="DOI" prefix="DOI: "/>
+          </if>
+        </choose>
       </group>
     </layout>
   </bibliography>
@@ -46,11 +119,18 @@
 
   <!-- Macro Titolo -->
   <macro name="title">
-    <text variable="title" suffix=". "/>
+    <text variable="title"/>
   </macro>
 
-  <!-- Macro Rivista -->
+  <!-- Macro Rivista / Contenitore -->
   <macro name="container-title">
-    <text variable="container-title" suffix=". "/>
+    <text variable="container-title"/>
+  </macro>
+
+  <!-- Macro Editor -->
+  <macro name="editor">
+    <names variable="editor">
+      <name initialize-with=" " delimiter=", " and="text"/>
+    </names>
   </macro>
 </style>
